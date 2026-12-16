@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Store each student-course enrollment as a link between the two many-to-many tables.
+        // This joining table connects many students to many courses.
         Schema::create('course_student', function (Blueprint $table) {
             $table->id();
            

@@ -15,6 +15,7 @@ class PreventDuplicateSubmission
             '_submission_token' => ['required', 'uuid'],
         ]);
 
+        // Store each form token once so a browser refresh cannot submit the same form twice.
         if (! Cache::add('form-submission:'.$validated['_submission_token'], true, now()->addMinutes(10))) {
             return back()->withErrors([
                 'submission' => 'This form has already been submitted.',

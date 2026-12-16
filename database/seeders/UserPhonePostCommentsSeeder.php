@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Comment;
 use App\Models\Phone;
-use App\Models\Post;
 use App\Models\User;
 use App\Models\UserPhone;
 use Illuminate\Database\Seeder;
@@ -14,7 +13,7 @@ class UserPhonePostCommentsSeeder extends Seeder
     public function run(): void
     {
         // Use an existing user as the author so seeded posts have a valid user relationship.
-        $author = User::query()->orderBy('id')->firstOrFail();
+        $author = User::query()->orderBy('id')->first();
 
         // Create owner and phone records for the one-to-one phone relationship.
         foreach ([
@@ -32,6 +31,10 @@ class UserPhonePostCommentsSeeder extends Seeder
                 ['user_phone_id' => $userPhone->id],
                 ['phone_number' => $contact['phone_number']],
             );
+        }
+
+        if (! $author) {
+            return;
         }
 
         // Create posts and their related comments for the one-to-many relationships.
@@ -53,11 +56,8 @@ class UserPhonePostCommentsSeeder extends Seeder
                 ],
             ],
         ] as $postData) {
-            $post = Post::query()->firstOrCreate(
-                [
-                    'user_id' => $author->id,
-                    'title' => $postData['title'],
-                ],
+            $post = $author->posts()->firstOrCreate(
+                ['title' => $postData['title']],
                 ['body' => $postData['body']],
             );
 

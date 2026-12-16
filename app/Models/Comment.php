@@ -14,7 +14,7 @@ class Comment extends Model
         'body',
     ];
 
-    /** Each comment belongs to the post . */
+    /** Each comment belongs to one post. */
     public function post(): BelongsTo
     {
         return $this->belongsTo(Post::class);

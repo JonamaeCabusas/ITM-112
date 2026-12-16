@@ -4,8 +4,9 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-test('guests are redirected from the home page to login', function () {
-    $response = $this->get('/');
-
-    $response->assertRedirect(route('login'));
+test('the home page serves the React Native web application', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('id="root"', false)
+        ->assertSee('/mobile/_expo/static/js/web/', false);
 });

@@ -12,6 +12,7 @@ class Phone extends Model
     /** The phone record belongs to its phone owner. */
     public function userPhone(): BelongsTo
     {
+        // The phone number is stored separately from its contact name.
         return $this->belongsTo(UserPhone::class);
     }
 }

@@ -12,6 +12,7 @@ class Course extends Model
     /** A course can include many students through the course_student table. */
     public function students(): BelongsToMany
     {
+        // The same course can be selected by many students.
         return $this->belongsToMany(Student::class);
     }
 }
